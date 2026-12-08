@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bob Wharol Portfolio</title>
+<meta name="claude:search" content="Portfolio d'un freelance en automatisation et intelligence artificielle, en français, anglais et espagnol. On y voit ses services, des exemples de missions pour les entreprises et des projets réalisés présentés comme des chaînes d'étapes reliées, sa méthode de travail par écrit et un lien de contact. Page sombre, noir et rouge vermillon, avec un schéma de workflow en tête.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: direct, concret, artisan qui livre — pas d'esbroufe
+   IDEA: un canevas de workflow (nœuds reliés par des fils) : chaque projet est une chaîne d'étapes
+   PICTURE: grand schéma SVG en tête — tâche manuelle → IA → automatisation → temps gagné, avec un signal qui circule
+   COLOUR and TYPE: blanc / encre presque noire, vermillon #ff4d2e dominant en aplats ; Archivo 800 + Inter
+   LAYOUT: bandeau vermillon pleine largeur, services en grille, réalisations en cartes-pipelines, méthode, contact sombre */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
+--bg:#121110;--ink:#f2efe9;--mut:#a9a39a;
+--ver:#ff4d2e;--verd:#ff6a4f;--card:#1c1a18;--line:#2d2a27;
+--on:#fff;--dark:#0a0908}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;margin-bottom:10px}
+h3{font-size:19px;font-weight:700;line-height:1.25}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:14px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.mark{width:38px;height:38px;border-radius:9px;background:var(--ver);color:#fff;display:grid;place-items:center;font:800 15px Archivo,sans-serif}
+.who{font:700 17px Archivo,sans-serif;margin-right:auto}
+.lang{display:flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.lang button{all:unset;cursor:pointer;padding:8px 14px;font:600 14px Inter,sans-serif;min-height:28px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lang button:focus-visible,.btn:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+.hero{background:var(--ver);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(36px,5vw,54px);font-weight:800}
+.hero p{font-size:18px;max-width:34em;margin:18px 0 26px;opacity:.95}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:99px;background:var(--dark);color:#fff;font:600 16px Inter,sans-serif;text-decoration:none}
+.btn.ghost{background:transparent;border:2px solid #fff;margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips span{font-size:14px;padding:4px 12px;border:1px solid rgba(255,255,255,.55);border-radius:99px}
+.fig{position:relative;min-height:340px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.lede{color:var(--mut);max-width:42em;margin:0 0 28px;font-size:17px}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.svc{background:var(--card);border-radius:14px;padding:22px}
+.svc svg{width:40px;height:40px;margin-bottom:12px}
+.svc p{margin:8px 0 0;color:var(--mut);font-size:15px}
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px}
+.card{border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:12px;background:var(--bg)}
+.card .kind{font-size:13px;color:var(--verd);font-weight:600}
+.card p{margin:0;color:var(--mut);font-size:15px}
+.pipe{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;margin-top:auto;padding-top:6px}
+.pipe span{font-size:13px;font-weight:500;padding:4px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);white-space:nowrap}
+.pipe span.ai{border-color:var(--ver);color:var(--verd)}
+.pipe i{width:16px;height:2px;background:var(--line);flex:none}
+.tools{font-size:13px;color:var(--mut)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;counter-reset:s}
+.step{border-top:4px solid var(--ver);padding-top:16px}
+.step b{display:block;font:800 44px Archivo,sans-serif;color:var(--ver);line-height:1}
+.step p{color:var(--mut);margin:8px 0 0}
+.alt{background:var(--card)}
+.contact{background:var(--dark);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.contact p{color:#cfc9c0;margin:10px 0 0;max-width:40em}
+.contact .btn{background:var(--ver)}
+footer{padding:18px max(5vw,16px);font-size:13px;color:var(--mut);text-align:center}
+@media(max-width:760px){.hero .wrap,.contact .wrap{grid-template-columns:1fr}.fig{min-height:280px}.btn.ghost{margin:10px 0 0}}
+@media(prefers-reduced-motion:reduce){.pulse{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="mark" aria-hidden="true">BW</div><div class="who">Bob Wharol</div>
+  <div class="lang" role="group" aria-label="Langue">
+    <button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="es">ES</button>
+  </div>
+</div></header>
+
+<section class="hero band"><div class="wrap">
+  <div>
+    <h1 data-t="h1">J'automatise les tâches répétitives de votre entreprise avec l'IA.</h1>
+    <p data-t="sub">Freelance en automatisation et intelligence artificielle. Je connecte vos outils, j'ajoute de l'IA là où elle fait vraiment gagner du temps, et je livre quelque chose qui tourne tout seul.</p>
+    <a class="btn" id="cta1" href="https://www.linkedin.com/in/bob-wharol-0141a8455/" target="_blank" rel="noopener" data-t="cta">Me contacter sur LinkedIn</a><a class="btn ghost" href="#missions" data-t="see">Voir les missions</a>
+    <div class="chips"><span data-t="c1">100 % à distance</span><span>FR · EN · ES</span><span data-t="c3">Freelance</span></div>
+  </div>
+  <div class="fig" aria-label="Schéma : tâche manuelle, IA, automatisation, temps gagné"><svg id="flow" role="img"></svg></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 data-t="svcT">Ce que je fais pour vous</h2>
+  <p class="lede" data-t="svcL">Quatre types de missions, du petit script qui fait gagner une heure par jour jusqu'à la chaîne complète qui tourne seule.</p>
+  <div class="grid4" id="svc"></div>
+</div></section>
+
+<section class="band alt" id="missions"><div class="wrap">
+  <h2 data-t="misT">Exemples de missions</h2>
+  <p class="lede" data-t="misL">Des missions types que je peux réaliser pour votre entreprise.</p>
+  <div class="proj" id="mis"></div>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+  <h2 data-t="workT">Réalisations</h2>
+  <p class="lede" data-t="workL">Des outils que j'ai conçus et qui tournent en vrai. Chaque carte montre la chaîne d'étapes automatisées ; les étapes en rouge utilisent l'IA.</p>
+  <div class="proj" id="proj"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2 data-t="howT">Comment je travaille</h2>
+  <p class="lede" data-t="howL">Simple et transparent, en français, en anglais ou en espagnol.</p>
+  <div class="steps" id="steps"></div>
+</div></section>
+
+<section class="band contact"><div class="wrap">
+  <div><h2 data-t="ctT">Une tâche vous fait perdre du temps ?</h2>
+  <p data-t="ctL">Décrivez-la-moi en deux lignes. Je vous dis gratuitement si elle peut être automatisée, et comment.</p></div>
+  <a class="btn" href="https://www.linkedin.com/in/bob-wharol-0141a8455/" target="_blank" rel="noopener" data-t="cta">Me contacter sur LinkedIn</a>
+</div></section>
+<footer>Bob Wharol · linkedin.com/in/bob-wharol-0141a8455</footer>
+
+<script>
+{
+const T={
+fr:{h1:"J'automatise les tâches répétitives de votre entreprise avec l'IA.",sub:"Freelance en automatisation et intelligence artificielle. Je connecte vos outils, j'ajoute de l'IA là où elle fait vraiment gagner du temps, et je livre quelque chose qui tourne tout seul.",cta:"Me contacter sur LinkedIn",see:"Voir les missions",c1:"100 % à distance",c3:"Freelance",svcT:"Ce que je fais pour vous",svcL:"Quatre types de missions, du petit script qui fait gagner une heure par jour jusqu'à la chaîne complète qui tourne seule.",misT:"Exemples de missions",misL:"Des missions types que je peux réaliser pour votre entreprise. Chaque carte montre la chaîne automatisée ; les étapes en rouge utilisent l'IA.",workT:"Projets réalisés",workL:"Des outils que j'ai conçus de A à Z et qui tournent en vrai.",howT:"Comment je travaille",howL:"Tout se fait par écrit, à distance, en français, en anglais ou en espagnol.",ctT:"Une tâche vous fait perdre du temps ?",ctL:"Décrivez-la-moi en quelques lignes par message. Je vous réponds par écrit, gratuitement, pour vous dire si elle peut être automatisée et comment.",tools:"Outils",flow:["Tâche manuelle","IA","Automatisation","Temps gagné"]},
+en:{h1:"I automate your business's repetitive work with AI.",sub:"Freelance automation and AI builder. I connect your tools, add AI where it actually saves time, and deliver something that runs on its own.",cta:"Contact me on LinkedIn",see:"See example projects",c1:"Fully remote",c3:"Freelance",svcT:"What I do for you",svcL:"Four kinds of projects, from a small script that saves an hour a day to a full pipeline that runs by itself.",misT:"Example projects",misL:"Typical projects I can deliver for your business. Each card shows the automated chain; the red steps use AI.",workT:"Things I've built",workL:"Tools I designed from start to finish that run for real.",howT:"How I work",howL:"Everything happens in writing and remotely, in English, French or Spanish.",ctT:"Is a task eating your time?",ctL:"Describe it in a few lines by message. I'll reply in writing, for free, telling you whether it can be automated and how.",tools:"Tools",flow:["Manual task","AI","Automation","Time saved"]},
+es:{h1:"Automatizo las tareas repetitivas de tu empresa con IA.",sub:"Freelance en automatización e inteligencia artificial. Conecto tus herramientas, añado IA donde de verdad ahorra tiempo y entrego algo que funciona solo.",cta:"Contáctame en LinkedIn",see:"Ver ejemplos",c1:"100 % remoto",c3:"Freelance",svcT:"Lo que hago por ti",svcL:"Cuatro tipos de proyectos, desde un pequeño script que ahorra una hora al día hasta una cadena completa que funciona sola.",misT:"Ejemplos de proyectos",misL:"Proyectos tipo que puedo realizar para tu empresa. Cada tarjeta muestra la cadena automatizada; los pasos en rojo usan IA.",workT:"Proyectos realizados",workL:"Herramientas que he diseñado de principio a fin y que funcionan de verdad.",howT:"Cómo trabajo",howL:"Todo se hace por escrito y a distancia, en español, inglés o francés.",ctT:"¿Una tarea te hace perder tiempo?",ctL:"Descríbemela en unas líneas por mensaje. Te respondo por escrito, gratis, para decirte si se puede automatizar y cómo.",tools:"Herramientas",flow:["Tarea manual","IA","Automatización","Tiempo ganado"]}};
+const ICON={
+a:'<svg viewBox="0 0 40 40" fill="none" stroke="#ff4d2e" stroke-width="3"><circle cx="8" cy="20" r="5"/><circle cx="32" cy="10" r="5"/><circle cx="32" cy="30" r="5"/><path d="M13 20h6l8-8M19 20l8 8"/></svg>',
+b:'<svg viewBox="0 0 40 40" fill="none" stroke="#ff4d2e" stroke-width="3"><rect x="6" y="9" width="28" height="22" rx="6"/><circle cx="15" cy="20" r="2.5" fill="#ff4d2e"/><circle cx="25" cy="20" r="2.5" fill="#ff4d2e"/><path d="M20 3v6"/></svg>',
+c:'<svg viewBox="0 0 40 40" fill="none" stroke="#ff4d2e" stroke-width="3"><rect x="5" y="8" width="30" height="24" rx="4"/><path d="M17 15l9 5-9 5z" fill="#ff4d2e"/></svg>',
+d:'<svg viewBox="0 0 40 40" fill="none" stroke="#ff4d2e" stroke-width="3"><rect x="5" y="7" width="30" height="26" rx="4"/><path d="M5 14h30M12 22h8M12 27h14"/></svg>'};
+const SVC=[
+{i:"a",fr:["Automatisation de process","Je relie vos logiciels entre eux (API, webhooks, scripts, outils no-code) pour que les tâches répétitives se fassent seules."],en:["Process automation","I connect your software (APIs, webhooks, scripts, no-code tools) so repetitive tasks run by themselves."],es:["Automatización de procesos","Conecto tus programas (API, webhooks, scripts, herramientas no-code) para que las tareas repetitivas se hagan solas."]},
+{i:"b",fr:["Agents et assistants IA","Des assistants IA branchés sur vos outils : trier, résumer, rédiger, extraire des données de documents."],en:["AI agents and assistants","AI assistants plugged into your tools: sorting, summarising, drafting, extracting data from documents."],es:["Agentes y asistentes de IA","Asistentes de IA conectados a tus herramientas: clasificar, resumir, redactar, extraer datos de documentos."]},
+{i:"c",fr:["Contenu vidéo automatisé","Découpe, sous-titres, voix IA, format vertical et planning de publication, sans montage à la main."],en:["Automated video content","Cutting, subtitles, AI voice-over, vertical format and publishing schedule, with no manual editing."],es:["Contenido de vídeo automatizado","Cortes, subtítulos, voz IA, formato vertical y calendario de publicación, sin edición manual."]},
+{i:"d",fr:["Sites, applis et tableaux de bord","Sites web, outils internes et tableaux de bord pour suivre vos projets et vos automatisations."],en:["Websites, apps and dashboards","Websites, internal tools and dashboards to follow your projects and automations."],es:["Webs, apps y paneles","Sitios web, herramientas internas y paneles para seguir tus proyectos y automatizaciones."]}];
+const P=[
+{fr:["Vidéo","Studio de vidéos courtes sur le tempo","Un tableau de bord qui génère des vidéos verticales : textes animés calés sur les temps de la musique, transitions en rythme, validation avant export."],en:["Video","Beat-synced short video studio","A dashboard that generates vertical videos: animated text locked to the music's beats, rhythmic transitions, review before export."],es:["Vídeo","Estudio de vídeos cortos al ritmo","Un panel que genera vídeos verticales: textos animados al ritmo de la música, transiciones a tempo y validación antes de exportar."],
+ s:{fr:["Fiche artiste","Analyse du tempo","Textes animés","Transitions","Validation","Export"],en:["Artist sheet","Beat analysis","Animated text","Transitions","Review","Export"],es:["Ficha artista","Análisis de tempo","Textos animados","Transiciones","Validación","Exportar"]},t:"Python · FFmpeg · tableau de bord web"},
+{fr:["Contenu","Atelier de documentaires automatisé","Du script à la vidéo : narration en voix IA vérifiée automatiquement par transcription, montage généré à partir d'un plan, cartes et miniatures."],en:["Content","Automated documentary workshop","From script to video: AI voice narration automatically checked by transcription, edit generated from a plan, maps and thumbnails."],es:["Contenido","Taller de documentales automatizado","Del guion al vídeo: narración con voz IA verificada automáticamente, montaje generado a partir de un plan, mapas y miniaturas."],
+ s:{fr:["Script","Voix IA|ai","Vérification|ai","Montage auto","Miniature"],en:["Script","AI voice|ai","Check|ai","Auto edit","Thumbnail"],es:["Guion","Voz IA|ai","Verificación|ai","Montaje auto","Miniatura"]},t:"Python · TTS local · Whisper · FFmpeg"},
+{fr:["Tableau de bord","Pilotage de tous les projets","Un tableau de bord web qui rassemble tous les projets en cours, leurs étapes, leurs priorités et un journal d'activité."],en:["Dashboard","Multi-project control room","A web dashboard gathering every ongoing project, its steps, priorities and an activity log."],es:["Panel","Control de todos los proyectos","Un panel web que reúne todos los proyectos en curso, sus etapas, prioridades y un registro de actividad."],
+ s:{fr:["Projets","Étapes","Priorités","Journal"],en:["Projects","Steps","Priorities","Log"],es:["Proyectos","Etapas","Prioridades","Registro"]},t:"Python · HTML/CSS/JS"},
+{fr:["Web 3D","Jeu web en 3D","Un jeu d'escalade en 3D qui tourne directement dans le navigateur, sans installation."],en:["3D web","3D browser game","A 3D climbing game that runs straight in the browser, with nothing to install."],es:["Web 3D","Juego web en 3D","Un juego de escalada en 3D que funciona directamente en el navegador, sin instalar nada."],
+ s:{fr:["Navigateur","Moteur 3D","Physique","Jeu"],en:["Browser","3D engine","Physics","Game"],es:["Navegador","Motor 3D","Física","Juego"]},t:"JavaScript · three.js"}];
+const M=[
+{fr:["Comptabilité","Traitement automatique des factures","Les factures reçues par email sont lues par l'IA : fournisseur, montant, date et TVA sont extraits puis envoyés dans votre logiciel ou un tableur, sans saisie à la main."],en:["Accounting","Automatic invoice processing","Invoices received by email are read by AI: supplier, amount, date and VAT are extracted and sent to your software or a spreadsheet, with no manual entry."],es:["Contabilidad","Procesamiento automático de facturas","La IA lee las facturas que llegan por email: proveedor, importe, fecha e IVA se extraen y se envían a tu programa o a una hoja de cálculo, sin escribir nada a mano."],
+ s:{fr:["Email reçu","Lecture IA|ai","Extraction|ai","Logiciel compta","Alerte"],en:["Email in","AI reading|ai","Extraction|ai","Accounting app","Alert"],es:["Email recibido","Lectura IA|ai","Extracción|ai","Programa contable","Aviso"]}},
+{fr:["Service client","Tri et réponses aux demandes clients","Chaque message entrant est classé par l'IA (urgent, devis, réclamation…) et une réponse est préparée. Vous validez en un clic avant l'envoi."],en:["Customer service","Sorting and answering customer requests","Each incoming message is classified by AI (urgent, quote, complaint…) and a reply is drafted. You approve it in one click before it's sent."],es:["Atención al cliente","Clasificación y respuesta a clientes","La IA clasifica cada mensaje que llega (urgente, presupuesto, reclamación…) y prepara una respuesta. Tú la validas con un clic antes de enviarla."],
+ s:{fr:["Message client","Classement IA|ai","Réponse préparée|ai","Validation","Envoi"],en:["Customer message","AI sorting|ai","Draft reply|ai","Approval","Sent"],es:["Mensaje cliente","Clasificación IA|ai","Respuesta preparada|ai","Validación","Envío"]}},
+{fr:["Commercial","Suivi des prospects automatisé","Chaque nouveau contact (formulaire, email, salon) arrive dans votre CRM, est complété automatiquement et reçoit les bonnes relances au bon moment."],en:["Sales","Automated lead follow-up","Every new contact (form, email, event) lands in your CRM, gets enriched automatically and receives the right follow-ups at the right time."],es:["Comercial","Seguimiento de clientes potenciales","Cada nuevo contacto (formulario, email, feria) entra en tu CRM, se completa automáticamente y recibe los recordatorios adecuados en el momento justo."],
+ s:{fr:["Nouveau contact","Fiche complétée|ai","CRM","Relances auto"],en:["New lead","Enriched profile|ai","CRM","Auto follow-ups"],es:["Nuevo contacto","Ficha completada|ai","CRM","Recordatorios auto"]}},
+{fr:["Site web","Assistant IA sur votre site","Un chatbot qui répond aux questions de vos visiteurs à partir de vos propres informations (FAQ, tarifs, horaires) et vous transmet les demandes sérieuses."],en:["Website","AI assistant on your website","A chatbot that answers your visitors' questions from your own information (FAQ, prices, opening hours) and forwards serious requests to you."],es:["Web","Asistente de IA en tu web","Un chatbot que responde a las preguntas de tus visitantes con tu propia información (FAQ, precios, horarios) y te pasa las solicitudes serias."],
+ s:{fr:["Question visiteur","Recherche dans vos infos|ai","Réponse|ai","Contact transmis"],en:["Visitor question","Search your info|ai","Answer|ai","Lead forwarded"],es:["Pregunta","Búsqueda en tu info|ai","Respuesta|ai","Contacto enviado"]}},
+{fr:["Pilotage","Rapports automatiques","Vos chiffres (ventes, stocks, réseaux sociaux…) sont rassemblés chaque semaine dans un tableau de bord, avec un résumé écrit par l'IA envoyé par email."],en:["Reporting","Automatic reports","Your figures (sales, stock, social media…) are gathered every week into a dashboard, with an AI-written summary sent by email."],es:["Gestión","Informes automáticos","Tus cifras (ventas, stock, redes sociales…) se reúnen cada semana en un panel, con un resumen escrito por la IA enviado por email."],
+ s:{fr:["Vos outils","Collecte","Tableau de bord","Résumé IA|ai","Email"],en:["Your tools","Collection","Dashboard","AI summary|ai","Email"],es:["Tus herramientas","Recogida","Panel","Resumen IA|ai","Email"]}},
+{fr:["Marketing","Contenu réseaux sociaux automatisé","Vos longues vidéos (webinaires, podcasts, lives) deviennent des clips courts sous-titrés, au format vertical, prêts à publier selon un planning."],en:["Marketing","Automated social media content","Your long videos (webinars, podcasts, lives) become short subtitled vertical clips, ready to publish on a schedule."],es:["Marketing","Contenido para redes automatizado","Tus vídeos largos (webinars, podcasts, directos) se convierten en clips cortos subtitulados, en vertical, listos para publicar según un calendario."],
+ s:{fr:["Vidéo longue","Meilleurs moments|ai","Sous-titres|ai","Format 9:16","Planning"],en:["Long video","Best moments|ai","Subtitles|ai","9:16 format","Schedule"],es:["Vídeo largo","Mejores momentos|ai","Subtítulos|ai","Formato 9:16","Calendario"]}}];
+const ST={fr:[["Échange par écrit","Vous me décrivez par message la tâche que vous voulez automatiser. Je vous réponds par écrit avec une solution et un devis."],["Je construis","Je développe, je teste sur vos vrais cas et je documente tout."],["Livraison et suivi","Je vous montre comment ça marche, puis j'assure le suivi et les ajustements."]],
+en:[["Written exchange","You describe by message the task you want to automate. I reply in writing with a solution and a quote."],["I build","I develop, test on your real cases and document everything."],["Delivery and support","I show you how it works, then provide follow-up and adjustments."]],
+es:[["Intercambio por escrito","Me describes por mensaje la tarea que quieres automatizar. Te respondo por escrito con una solución y un presupuesto."],["Construyo","Desarrollo, pruebo con tus casos reales y lo documento todo."],["Entrega y seguimiento","Te enseño cómo funciona y luego hago el seguimiento y los ajustes."]]};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const svg=document.getElementById('flow');let L='fr';
+function draw(){
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const lab=T[L].flow;
+  const n=4,narrow=W<520,pw=narrow?Math.min(W*0.62,220):Math.min(W*0.42,230),ph=narrow?44:52;
+  const pts=lab.map((_,i)=>({x:narrow?W/2:(i%2?W-pw/2-10:pw/2+10),y:ph/2+10+i*(H-ph-20)/(n-1)}));
+  let d=`M${pts[0].x} ${pts[0].y}`;for(let i=1;i<n;i++){const a=pts[i-1],b=pts[i],my=(a.y+b.y)/2;d+=` C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`}
+  let o=`<path id="wire" d="${d}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>`;
+  o+=`<circle class="pulse" r="7" fill="#16130f"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#wire"/></animateMotion></circle>`;
+  pts.forEach((p,i)=>{const hot=i==1||i==3;
+    o+=`<rect x="${p.x-pw/2}" y="${p.y-ph/2+5}" width="${pw}" height="${ph}" rx="${ph/2}" fill="rgba(0,0,0,.18)"/>`;
+    o+=`<rect x="${p.x-pw/2}" y="${p.y-ph/2}" width="${pw}" height="${ph}" rx="${ph/2}" fill="${hot?'#16130f':'#fff'}"/>`;
+    o+=`<text x="${p.x}" y="${p.y+6}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" font-size="${narrow?16:18}" fill="${hot?'#fff':'#16130f'}">${esc(lab[i])}</text>`});
+  svg.innerHTML=o}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+function render(){
+  document.documentElement.lang=L;const t=T[L];
+  document.querySelectorAll('[data-t]').forEach(e=>{const v=t[e.dataset.t];if(v)e.textContent=v});
+  document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  document.getElementById('svc').innerHTML=SVC.map(s=>`<div class="svc">${ICON[s.i]}<h3>${esc(s[L][0])}</h3><p>${esc(s[L][1])}</p></div>`).join('');
+  const pipe=s=>`<div class="pipe">${s.map((x,i)=>{const[a,k]=x.split('|');return(i?'<i></i>':'')+`<span class="${k||''}">${esc(a)}</span>`}).join('')}</div>`;
+  document.getElementById('mis').innerHTML=M.map(p=>`<article class="card"><span class="kind">${esc(p[L][0])}</span><h3>${esc(p[L][1])}</h3><p>${esc(p[L][2])}</p>${pipe(p.s[L])}</article>`).join('');
+  document.getElementById('proj').innerHTML=P.map(p=>`<article class="card"><span class="kind">${esc(p[L][0])}</span><h3>${esc(p[L][1])}</h3><p>${esc(p[L][2])}</p><div class="pipe">${p.s[L].map((x,i)=>{const[a,k]=x.split('|');return(i?'<i></i>':'')+`<span class="${k||''}">${esc(a)}</span>`}).join('')}</div><span class="tools">${esc(t.tools)} : ${esc(p.t)}</span></article>`).join('');
+  document.getElementById('steps').innerHTML=ST[L].map((s,i)=>`<div class="step"><b>${i+1}</b><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p></div>`).join('');
+  draw()}
+document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.l;try{localStorage.setItem('bw-lang',L)}catch(e){}render()}));
+try{L=localStorage.getItem('bw-lang')||''}catch(e){}
+if(!T[L]){const n=(navigator.language||'fr').slice(0,2);L=T[n]?n:'fr'}
+render();
+}
+</script>
+</body>
+</html>
